@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epsilon Aproxi - Developer Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --sidebar-bg: #f8fafc;
+            --content-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e1e1e;
+            --nav-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background: var(--content-bg);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .doc-sidebar {
+            width: var(--nav-width);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            top: 0;
+            left: 0;
+            padding: 2rem 1.5rem;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .doc-content {
+            margin-left: var(--nav-width);
+            padding: 3rem 4rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.025em;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        ul {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Blocks */
+        pre {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #333;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Color Swatches */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .color-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .color-swatch {
+            height: 80px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: 0.75rem;
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .color-hex {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Component Cards */
+        .component-preview {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .doc-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            .doc-sidebar.active {
+                transform: translateX(0);
+            }
+            .doc-content {
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+            }
+            .mobile-toggle {
+                display: block;
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary);
+                color: white;
+                border: none;
+                padding: 1rem;
+                border-radius: 50%;
+                z-index: 100;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .tag-js { background: #fef08a; color: #854d0e; }
+        .tag-css { background: #bfdbfe; color: #1e40af; }
+        .tag-html { background: #ffedd5; color: #9a3412; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Nav Toggle -->
+    <button class="mobile-toggle" onclick="document.querySelector('.doc-sidebar').classList.toggle('active')" style="display:none;">☰</button>
+
+    <!-- Sidebar -->
+    <nav class="doc-sidebar">
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Epsilon <span>Docs</span>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="#overview" class="nav-link">Project Overview</a>
+            <a href="#architecture" class="nav-link">Architecture</a>
+            <a href="#dependencies" class="nav-link">Dependencies</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Design System</div>
+            <a href="#colors" class="nav-link">Color Palette</a>
+            <a href="#typography" class="nav-link">Typography</a>
+            <a href="#theme" class="nav-link">Dark Mode</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Components</div>
+            <a href="#layout" class="nav-link">Layout & Navigation</a>
+            <a href="#kpi-cards" class="nav-link">KPI Cards</a>
+            <a href="#modals" class="nav-link">Modals & Dialogs</a>
+            <a href="#forms" class="nav-link">Forms & Inputs</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Core Features</div>
+            <a href="#data-persistence" class="nav-link">Data Persistence</a>
+            <a href="#ai-integration" class="nav-link">AI Assistant</a>
+            <a href="#extensions" class="nav-link">Extensions System</a>
+            <a href="#pos" class="nav-link">Point of Sale</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="doc-content">
+        
+        <!-- Project Overview -->
+        <section id="overview">
+            <h1>Epsilon Aproxi</h1>
+            <p class="lead">A comprehensive, client-side Financial Dashboard and ERP system designed for small to medium businesses.</p>
+            <p>
+                Epsilon Aproxi is a Single Page Application (SPA) that provides tools for inventory management, sales tracking, employee management, and financial analysis. It features a built-in AI assistant, a marketplace simulation, and a modular extension system, all running entirely in the browser using LocalStorage for data persistence.
+            </p>
+            <div style="margin-top: 1rem;">
+                <span class="tag tag-html">HTML5</span>
+                <span class="tag tag-css">CSS3</span>
+                <span class="tag tag-js">Vanilla JS</span>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture">
+            <h2>Architecture & Structure</h2>
+            <p>The application follows a monolithic, single-file structure where HTML, CSS, and JavaScript are bundled together. It operates as a Single Page Application (SPA) by toggling the visibility of specific content sections based on navigation.</p>
+            
+            <h3>Key Containers</h3>
+            <ul>
+                <li><code>#loading-screen</code>: Initial overlay managed via JS transitions.</li>
+                <li><code>.header-section</code>: Fixed top bar containing global search, mobile toggle, and user profile.</li>
+                <li><code>.nav-bar</code>: Fixed sidebar navigation (collapsible on mobile).</li>
+                <li><code>.main-content</code>: The dynamic container where different "pages" are rendered.</li>
+                <li><code>.page</code>: Individual views (e.g., <code>#dashboard-page</code>, <code>#sales-history-page</code>) that are toggled via the <code>showPage()</code> function.</li>
+            </ul>
+
+            <h3>Data Flow</h3>
+            <p>Data is managed via global JavaScript variables initialized from <code>localStorage</code>. There is no backend database; the browser acts as the database.</p>
+            <pre><code class="language-javascript">// Example Data Initialization
+let productCatalog = JSON.parse(localStorage.getItem('epsilonData'))?.productCatalog || {};
+let salesHistory = JSON.parse(localStorage.getItem('epsilonData'))?.salesHistory || [];</code></pre>
+        </section>
+
+        <!-- Dependencies -->
+        <section id="dependencies">
+            <h2>Dependencies</h2>
+            <p>The project utilizes several CDNs for specialized functionality. No build step (Webpack/Vite) is required.</p>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="background: #f1f5f9; text-align: left;">
+                        <th style="padding: 0.75rem; border: 1px solid var(--border);">Library</th>
+                        <th style="padding: 0.75rem; border: 1px solid var(--border);">Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Chart.js</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">Financial visualizations (Bar, Line, Doughnut charts).</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Lucide Icons</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">Modern SVG iconography throughout the UI.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>HTML5-QRCode</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">Barcode and QR code scanning functionality.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Tesseract.js</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">OCR for receipt scanning and text extraction.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Hammer.js</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">Touch gesture support (swipe navigation) on mobile.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Intro.js</strong></td>
+                        <td style="padding: 0.75rem; border: 1px solid var(--border);">Interactive user onboarding tours.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Design System -->
+        <section id="design-system">
+            <h2>Design System</h2>
+            
+            <h3 id="colors">Color Palette</h3>
+            <p>The application uses CSS variables defined in <code>:root</code> for easy theming.</p>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #3b82f6;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Primary Blue</span>
+                        <span class="color-hex">#3b82f6</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #10b981;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Success Green</span>
+                        <span class="color-hex">#10b981</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #ef4444;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Danger Red</span>
+                        <span class="color-hex">#ef4444</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #f97316;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Warning Orange</span>
+                        <span class="color-hex">#f97316</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1f2937;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Dark Text</span>
+                        <span class="color-hex">#1f2937</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="typography">Typography</h3>
+            <p>Primary font family: <strong>Inter</strong>, sans-serif.</p>
+            
+            <h3 id="theme">Dark Mode</h3>
+            <p>The application supports a dark mode toggled via the <code>.dark-mode</code> class on the body. CSS variables are redefined within this class scope.</p>
+            <pre><code class="language-css">.dark-mode {
+    --color-card-bg: #1e1e1e;
+    --color-text-dark: #ffffff;
+    --color-text-medium: #d1d5db;
+    --color-border-light: #3f3f3f;
+    background-color: #111827;
+}</code></pre>
+        </section>
+
+        <!-- Components -->
+        <section id="components">
+            <h2>UI Components</h2>
+
+            <h3 id="kpi-cards">KPI Cards</h3>
+            <p>Used in the dashboard for high-level metrics. Supports drag-and-drop via HTML5 Drag API.</p>
+            <div class="component-preview">
+                <div style="background: white; padding: 20px; border-radius: 16px; border-bottom: 5px solid #3b82f6; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 200px;">
+                    <p style="font-size: 14px; color: #6b7280; margin-bottom: 4px;">Total Revenue</p>
+                    <p style="font-size: 32px; font-weight: 800; color: #3b82f6;">$12,450</p>
+                </div>
+            </div>
+            <pre><code class="language-html">&lt;div class="card card-primary draggable"&gt;
+    &lt;p class="card-title"&gt;Total Revenue&lt;/p&gt;
+    &lt;p class="card-value text-primary"&gt;$0.00&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+            <h3 id="modals">Modals (Dialogs)</h3>
+            <p>The app uses the native HTML <code>&lt;dialog&gt;</code> element for interactions like adding products or editing settings.</p>
+            <pre><code class="language-html">&lt;dialog id="new-product-dialog"&gt;
+    &lt;h3&gt;Add New Product&lt;/h3&gt;
+    &lt;!-- Form Content --&gt;
+    &lt;button onclick="this.closest('dialog').close()"&gt;Cancel&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+
+            <h3 id="forms">Buttons & Inputs</h3>
+            <p>Standardized form elements with hover states and focus rings.</p>
+            <div class="component-preview" style="display: flex; gap: 10px; align-items: center;">
+                <button style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600;">Primary Button</button>
+                <input type="text" placeholder="Input field" style="padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px;">
+            </div>
+        </section>
+
+        <!-- Features & Logic -->
+        <section id="features">
+            <h2>Key Features & Logic</h2>
+
+            <h3 id="data-persistence">Data Persistence</h3>
+            <p>
+                The application relies heavily on <code>localStorage</code>. Data is serialized to JSON strings. 
+                Key functions include <code>saveData()</code> and <code>loadData()</code> which handle the <code>epsilonData</code> object containing products, sales, and settings.
+            </p>
+
+            <h3 id="ai-integration">AI Assistant (Epsilon Nexus)</h3>
+            <p>
+                Integrates with Google's Gemini API. The system builds a context-aware prompt by stringing together current business data (inventory, sales, employees) before sending the user's query.
+            </p>
+            <pre><code class="language-javascript">// Context Construction Logic
+const getBusinessDataContext = () => {
+    return `[BUSINESS DATA]
+    Products: ${JSON.stringify(productCatalog)}
+    Sales: ${salesHistory.length} transactions
+    ...`;
+};</code></pre>
+
+            <h3 id="extensions">Extension System</h3>
+            <p>
+                A unique feature allowing dynamic injection of HTML/CSS/JS. Extensions are stored in LocalStorage and executed within a pseudo-sandboxed environment using <code>new Function()</code>.
+            </p>
+            <ul>
+                <li><strong>Target Page:</strong> Extensions can inject into specific pages or globally.</li>
+                <li><strong>Permissions:</strong> Granular access control to data objects (e.g., <code>productCatalog</code>, <code>employees</code>).</li>
+            </ul>
+
+            <h3 id="pos">Point of Sale (POS)</h3>
+            <p>
+                A dedicated interface for processing transactions. It supports:
+            </p>
+            <ul>
+                <li>Barcode scanning via camera (HTML5-QRCode).</li>
+                <li>Cart management.</li>
+                <li>Multiple payment methods.</li>
+                <li>Automatic inventory deduction.</li>
+            </ul>
+        </section>
+
+        <!-- Accessibility -->
+        <section id="accessibility">
+            <h2>Accessibility Notes</h2>
+            <ul>
+                <li><strong>Semantic HTML:</strong> Use of <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;header&gt;</code> tags.</li>
+                <li><strong>Contrast:</strong> High contrast colors used for text and essential UI elements.</li>
+                <li><strong>Improvements Needed:</strong> 
+                    <ul>
+                        <li>Many interactive elements (divs acting as buttons) lack <code>role="button"</code> and <code>tabindex</code>.</li>
+                        <li>Form labels are sometimes implicit; explicit <code>for</code> attributes are recommended.</li>
+                        <li>Modal focus trapping needs reinforcement.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section id="interactive">
+            <h2>Interactive Scripts</h2>
+            <p>The application is driven by a massive inline script block handling all logic. Key event handlers include:</p>
+            <ul>
+                <li><code>window.onload</code>: Initializes theme, loads data, renders charts.</li>
+                <li><code>showPage(pageId)</code>: The core router function. Hides all pages and removes <code>hidden</code> class from the target.</li>
+                <li><code>Hammer.js</code> events: Detects <code>swiperight</code> on the body to open the mobile sidebar.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script>
+        // Simple script for active link highlighting in documentation
+        const links = document.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                // Close mobile sidebar on click
+                if(window.innerWidth <= 768) {
+                    document.querySelector('.doc-sidebar').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
